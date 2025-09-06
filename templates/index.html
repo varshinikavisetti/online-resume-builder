@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Resume Builder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>✨ Online Resume Builder ✨</h1>
+    <form action="/generate" method="post" enctype="multipart/form-data">
+      
+      <!-- Personal Info -->
+      <div class="section">
+        <h2>Personal Information</h2>
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+        <input type="url" name="linkedin" placeholder="LinkedIn URL">
+        <input type="url" name="github" placeholder="GitHub URL">
+      </div>
+
+      <!-- Career Objective -->
+      <div class="section">
+        <h2>Career Objective</h2>
+        <textarea name="objective" placeholder="Write a short career objective..." required></textarea>
+      </div>
+
+      <!-- Education -->
+      <div class="section">
+        <h2>Education</h2>
+        <select name="education_level" required>
+          <option value="">--Select Education Level--</option>
+          <option value="10th Grade">10th Grade</option>
+          <option value="12th Grade">12th Grade</option>
+          <option value="B.Tech">B.Tech</option>
+          <option value="M.Tech">M.Tech</option>
+          <option value="MBA">MBA</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="text" name="college" placeholder="College Name" required>
+        <input type="number" name="year" placeholder="Passed Out Year" required>
+        <input type="text" name="cgpa" placeholder="CGPA" required>
+      </div>
+
+      <!-- Skills -->
+      <div class="section">
+        <h2>Skills</h2>
+        <textarea name="skills" placeholder="List your technical skills..." required></textarea>
+      </div>
+
+      <!-- Experience -->
+      <div class="section">
+        <h2>Work Experience / Internships</h2>
+        <textarea name="experience" placeholder="Enter work experience or internships..."></textarea>
+      </div>
+
+      <!-- Projects -->
+      <div class="section">
+        <h2>Projects</h2>
+        <textarea name="projects" placeholder="List your projects with description and tech stack..." required></textarea>
+      </div>
+
+      <!-- Achievements -->
+      <div class="section">
+        <h2>Achievements / Awards</h2>
+        <textarea name="achievements" placeholder="Enter your achievements..."></textarea>
+      </div>
+
+      <!-- Certifications -->
+      <div class="section">
+        <h2>Certifications</h2>
+        <input type="file" name="certification" accept=".pdf,.png,.jpg,.jpeg">
+      </div>
+
+      <button type="submit">✨ Generate My Resume PDF ✨</button>
+    </form>
+  </div>
+</body>
+</html>
